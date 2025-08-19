@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <base target="_self">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KB TEAM Service</title>
+    <meta name="description" content="KB TEAM Service - Spécialiste en formations Plomberie,Installation de caméras de surveillance,Eléctricité Générale,Antenne Parabolique,Fosse Septique Non Vidangeable,et nos formations techniques professionnelles. Certifications professionnelles reconnues.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+     <!-- l'icone de l'onglet -->
+    <link rel="shortcut icon" href="logo.png" type="image/x-icon">
+    <script src="script.js" defer></script> 
+    <!-- Styles personnalisés -->
+    <style>
+        /* Variables CSS pour les couleurs personnalisées */
+        :root {
+            --primary-color: #0f4c75;
+            --secondary-color: #2a18c5;
+            --accent-color: #76c8ff;
+            --text-dark: #1b263b;
+            --text-light: #415a77;
+            --bg-light: #1787f7a2;
+            --gradient-primary: linear-gradient(135deg, #9dff00 0%, #387096 50%, #ff0101d2 100%);
+            --gradient-secondary: linear-gradient(45deg, #1f0b0bb0 0%, #7acaff 100%);
+        }
+
+        /* Animations globales */
+        * {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Logo en arrière-plan avec animation */
+        body {
+            background: var(--bg-light);
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* Logo en arrière-plan animé */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 400px;
+            height: 400px;
+            background-image: url('logo.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            background-position: center;
+            opacity: 0.05;
+            z-index: -2;
+            pointer-events: none;
+            animation: logoFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+            50% { transform: translate(-50%, -50%) rotate(2deg) scale(1.02); }
+        }
+        
+        /* Header avec gradient et animation */
+        header {
+            background: linear-gradient(135deg, rgba(255,255,255,0.95) 0%, rgba(255,255,255,0.98) 100%);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(15, 76, 117, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            animation: slideDown 0.8s ease-out;
+            overflow: hidden;
+        }
+
+        /* Navigation container avec logos flottants */
+        .nav-container {
+            position: relative;
+        }
+
+        /* Logos flottants sur les côtés - Version mobile compatible */
+        .floating-logo-left,
+        .floating-logo-right {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: float 3s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        .floating-logo-left {
+            left: 10px;
+            animation-delay: 0s;
+        }
+
+        .floating-logo-right {
+            right: 10px;
+            animation-delay: 1.5s;
+        }
+
+        /* Masquer les logos flottants sur très petits écrans */
+        @media (max-width: 640px) {
+            .floating-logo-left,
+            .floating-logo-right {
+                display: none;
+            }
+        }
+
+        .floating-logo-left img,
+        .floating-logo-right img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            filter: drop-shadow(0 2px 4px rgba(15, 76, 117, 0.2));
+        }
+
+        .floating-text {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            white-space: nowrap;
+        }
+
+        /* Support pour les navigateurs modernes avec fallback */
+        @supports (-webkit-background-clip: text) {
+            .floating-text {
+                background: var(--gradient-primary);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(-50%) translateX(0) scale(1); }
+            50% { transform: translateY(-50%) translateX(5px) scale(1.05); }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        /* Logo principal en haut à droite */
+        .main-logo-container {
+            position: absolute;
+            top: 50%;
+            right: 100px;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            z-index: 20;
+        }
+
+        .main-logo {
+            width: 50px;
+            height: 50px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            filter: drop-shadow(0 2px 4px rgba(15, 76, 117, 0.1));
+            border-radius: 50%;
+        }
+
+        .main-logo:hover {
+            transform: scale(1.15) rotate(10deg);
+            filter: drop-shadow(0 6px 12px rgba(15, 76, 117, 0.3));
+        }
+
+        /* Animation du texte du logo principal */
+        .main-logo-text {
+            color: var(--primary-color);
+            font-weight: 800;
+            font-size: 1.25rem;
+            position: relative;
+            white-space: nowrap;
+        }
+
+        /* Support pour les navigateurs modernes avec fallback */
+        @supports (-webkit-background-clip: text) {
+            .main-logo-text {
+                background: var(--gradient-primary);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+        }
+
+        .main-logo-text::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient-primary);
+            transition: width 0.4s ease;
+        }
+
+        .main-logo-text:hover::after {
+            width: 100%;
+        }
+        
+        /* Navigation avec animations */
+        .nav-link {
+            position: relative;
+            color: var(--text-light);
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 0.5rem;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.3s ease;
+            z-index: -1;
+        }
+
+        .nav-link:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-link:hover::before {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Liens de navigation mobile/tablette (couleurs + animations) */
+        .mobile-nav-link {
+            position: relative;
+            color: var(--text-light);
+            font-weight: 700;
+            border-radius: 9999px; /* pills */
+            overflow: hidden;
+            background: rgb(255, 41, 41);
+            border: 1px solid rgba(20, 20, 20, 0.966);
+            padding: 0.25rem 0.75rem; /* ensure padding when used without utility classes */
+        }
+
+        .mobile-nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            inset: 0;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transform: scale(0.95);
+            border-radius: inherit;
+            transition: all 0.25s ease;
+            z-index: -1;
+        }
+
+        .mobile-nav-link:hover {
+            color: #fff !important;
+            transform: translateY(-1px);
+        }
+
+        .mobile-nav-link:hover::before {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Boutons avec animations avancées */
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.75rem 2rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            transform: perspective(1px) translateZ(0);
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(15, 76, 117, 0.3);
+        }
+
+        .btn-secondary {
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            padding: 0.75rem 2rem;
+            border-radius: 0.75rem;
+            font-weight: 600;
+            background: transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--gradient-primary);
+            transition: width 0.4s ease;
+            z-index: -1;
+        }
+
+        .btn-secondary:hover {
+            color: white;
+            transform: translateY(-2px);
+            border-color: transparent;
+        }
+
+        .btn-secondary:hover::before {
+            width: 100%;
+        }
+
+        /* Cards avec animations */
+        .card {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(15, 76, 117, 0.15);
+        }
+
+        .card:hover::before {
+            opacity: 0.05;
+        }
+
+        /* Formation badges animés */
+        .formation-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--gradient-primary);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            z-index: 10;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Hero section avec gradient animé */
+        .hero-section {
+            background: var(--gradient-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 40%, rgba(255,255,255,0.1) 50%, transparent 60%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Responsive design amélioré */
+        @media (max-width: 768px) {
+            body::after {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .hero-title {
+                font-size: 2rem !important;
+            }
+
+            .floating-logo-left,
+            .floating-logo-right {
+                display: none;
+            }
+
+            .main-logo-container {
+                right: 20px;
+            }
+
+            .main-logo {
+                width: 40px !important;
+                height: 40px !important;
+            }
+
+            .main-logo-text {
+                font-size: 1rem !important;
+            }
+
+            .floating-text {
+                font-size: 0.8rem !important;
+            }
+            
+            .hero-subtitle {
+                font-size: 1rem !important;
+            }
+            
+            .formations-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+        
+        @media (min-width: 769px) and (max-width: 1024px) {
+            body {
+                background-size: 250px 250px;
+            }
+            
+            .nav-container::before,
+            .nav-container::after {
+                width: 40px;
+                height: 40px;
+            }
+        }
+        
+        /* Correction du footer */
+        .footer-brand {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-tagline {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        /* Améliorations responsive supplémentaires */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        /* Navigation mobile améliorée */
+        @media (max-width: 768px) {
+            .hidden.md\\:flex {
+                display: none;
+            }
+            
+            .mobile-menu-open {
+                display: flex !important;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: white;
+                box-shadow: 0 4px 6px -1px rgba(95, 26, 26, 0.1);
+                padding: 1rem;
+                z-index: 50;
+            }
+            
+            .mobile-menu-open a {
+                padding: 0.75rem 0;
+                border-bottom: 1px solid #b1cbff;
+            }
+            
+            .mobile-menu-open a:last-child {
+                border-bottom: none;
+            }
+            
+            /* Ajustements pour les cartes de formation sur mobile */
+            .formation-card {
+                margin-bottom: 1rem;
+            }
+            
+            .formation-image {
+                height: 200px;
+            }
+            
+            /* Formulaire de contact responsive */
+            .contact-content {
+                flex-direction: column;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .hero-buttons a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+        
+        /* Tablettes */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .formations-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .modules-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+        }
+        
+        /* Desktop */
+        @media (min-width: 1025px) {
+            .formations-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .modules-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            /* Header plus grand et mieux structuré sur desktop */
+            .header {
+                min-height: 88px; /* augmente la hauteur de l'entête */
+            }
+            
+            .header .nav-container {
+                padding-top: 1.25rem !important; /* augmente l'espacement vertical */
+                padding-bottom: 1.25rem !important;
+            }
+            
+            .nav-link {
+                font-size: 1.125rem; /* texte de navigation plus grand */
+                padding: 0.75rem 1.25rem; /* meilleure zone cliquable */
+            }
+            
+            .floating-logo-left img,
+            .floating-logo-right img {
+                width: 48px;
+                height: 48px;
+            }
+            
+            .main-logo-text {
+                font-size: 1.5rem; /* marque plus lisible */
+            }
+        }
+        
+        /* Animations et transitions */
+        .formation-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .formation-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        /* Amélioration de l'accessibilité */
+        .formation-badge {
+            font-weight: 600;
+            letter-spacing: 0.025em;
+        }
+        
+        /* Optimisation des images */
+        .formation-image,
+        .about-image {
+            transition: transform 0.3s ease;
+        }
+        
+        .formation-card:hover .formation-image {
+            transform: scale(1.05);
+        }
+        
+        /* Boutons responsive */
+        .btn {
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(240, 0, 0, 0.15);
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-50">
+    <!-- Header -->
+    <header class="header bg-white shadow-md">
+        <nav class="container mx-auto px-4 py-4 flex items-center justify-between nav-container">
+            <!-- Navigation mobile compacte (visible) -->
+            <div id="mobile-compact-nav" class="md:hidden w-full absolute left-0 right-0 -bottom-2 flex justify-end gap-2 px-2">
+                <a href="#formations" class="mobile-nav-link text-xs px-3 py-1">Formations</a>
+                <a href="#apropos" class="mobile-nav-link text-xs px-3 py-1">À propos</a>
+                <a href="#contact" class="mobile-nav-link text-xs px-3 py-1">Contact</a>
+            </div>
+            
+            
+            <!-- Logos flottants (desktop uniquement) -->
+            <div class="hidden md:flex floating-logo-left">
+                <img src="./logo.png" alt="KB TEAM" />
+                <span class="floating-text">KB-TEAM Service</span>
+            </div>
+
+            <div class="hidden md:flex floating-logo-right">
+                <span class="floating-text">KB-TEAM Service</span>
+                <img src="./logo.png" alt="KB TEAM" />
+            </div>
+
+            
+            <!-- Navigation centrale (centrée sur desktop) -->
+
+            <div class="hidden md:flex space-x-6 md:ml-auto md:relative md:left-auto md:translate-x-0 lg:absolute lg:left-1/2 lg:-translate-x-1/2">
+                <a href="#formations" class="nav-link">Formations</a>
+                <a href="#apropos" class="nav-link">À propos</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+
+
+            <!-- Menu mobile: remplacé par le bouton de navigation rapide -->
+        </nav>
+        <nav>
+            
+        </nav>
+        <!-- Logo principal à gauche sur mobile uniquement-->
+        <div class="flex items-center gap-2">
+            <img src="./logo.png" alt="KB TEAM Service" class="w-10 h-10 rounded-full object-contain">
+            <span class="main-logo-text">KB-TEAM Service</span>
+        </div> 
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white py-20">
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h1 class="hero-title text-4xl md:text-6xl font-bold mb-6 animate-fade-in-up">Spécialiste en Stage et Formations Techniques-Professionnelles</h1>
+            <p class="text-xl md:text-2xl mb-10 max-w-3xl mx-auto opacity-90 animate-fade-in-up-delay">Devenez expert en Plomberie,Installation de caméras de surveillance,Eléctricité Générale,Antenne Parabolique,Fosse Septique Non Vidangeable avec nos formations techniques-professionnelles de haute qualité.</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 animate-fade-in-up-delay-2">
+                <a href="#formations" class="btn-primary inline-block">Découvrir nos Formations</a>
+                <a href="#contact" class="btn-secondary inline-block">Contactez-nous</a>
+            </div>
+        </div>
+    </section>
+
+    <style>
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .animate-fade-in-up-delay {
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .animate-fade-in-up-delay-2 {
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+    </style>
+
+    <!-- Formations Section -->
+    <section id="formations" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Nos Spécialités de Formation</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Formation Plomberie -->
+                <div class="card relative">
+                    <div class="formation-badge">Technique</div>
+                    <img src="plomberie.webp" alt="Formation en plomberie" class="w-full h-48 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2" style="color: var(--primary-color);">Formation Complète en Plomberie</h3>
+                        <p class="text-gray-600 mb-4">Maîtrisez toutes les techniques de plomberie résidentielle et commerciale avec notre programme intensif.</p>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle mr-2" style="color: var(--secondary-color);"></i>
+                                <span class="text-gray-700">Installation et réparation de systèmes sanitaires</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle mr-2" style="color: var(--secondary-color);"></i>
+                                <span class="text-gray-700">Lecture de plans techniques</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle mr-2" style="color: var(--secondary-color);"></i>
+                                <span class="text-gray-700">Normes de sécurité et réglementations</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <!-- Formation Caméras Surveillance -->
+                <div class="card relative">
+                    <div class="formation-badge">spécialisée</div>
+                    <img src="camera vrai.jpg" alt="Formation en sécurité électronique" class="w-full h-48 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2" style="color: var(--primary-color);">Installation de Caméras de Surveillance</h3>
+                        <p class="text-gray-600 mb-4">Devenez technicien expert en systèmes de vidéosurveillance et sécurité électronique.</p>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle mr-2" style="color: var(--secondary-color);"></i>
+                                <span class="text-gray-700">Configuration de systèmes analogiques et IP</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle mr-2" style="color: var(--secondary-color);"></i>
+                                <span class="text-gray-700">Câblage et alimentation électrique</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle mr-2" style="color: var(--secondary-color);"></i>
+                                <span class="text-gray-700">Intégration avec systèmes d'alarme</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                
+                <!-- Formation Antenne Parabolique -->
+                <div class="card relative">
+                    <div class="formation-badge">Spécialisée</div>
+                    <img src="antenne.jpg" alt="Formation installation antenne parabolique" class="w-full h-48 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2" style="color: var(--primary-color);">Installation d'Antenne Parabolique</h3>
+                        <p class="text-gray-600 mb-4">Maîtrisez l'installation et le réglage des antennes paraboliques pour la réception satellite.</p>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle mr-2" style="color: var(--secondary-color);"></i>
+                                <span class="text-gray-700">Calcul d'azimut et d'élévation</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle mr-2" style="color: var(--secondary-color);"></i>
+                                <span class="text-gray-700">Installation et fixation sécurisée</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle mr-2" style="color: var(--secondary-color);"></i>
+                                <span class="text-gray-700">Réglage et optimisation du signal</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Formation Fosse Septique -->
+                <div class="card relative">
+                    <div class="formation-badge">Technique</div>
+                    <img src="fosse septique vr.jpg" alt="Formation fosse septique non vidangeable" class="w-full h-48 object-cover" loading="lazy">
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2" style="color: var(--primary-color);">Fosse Septique Non Vidangeable</h3>
+                        <p class="text-gray-600 mb-4">Formation spécialisée sur l'installation et la maintenance des fosses septiques écologiques.</p>
+                        <div class="space-y-2 mb-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle mr-2" style="color: var(--secondary-color);"></i>
+                                <span class="text-gray-700">Dimensionnement et terrassement</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle mr-2" style="color: var(--secondary-color);"></i>
+                                <span class="text-gray-700">Installation des systèmes de filtration</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-check-circle mr-2" style="color: var(--secondary-color);"></i>
+                                <span class="text-gray-700">Réglementations environnementales</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Grille pour la formation approfondie sur l'electricité-->
+            <div class="mt-8">
+                <div class="grid grid-cols-1 md:grid-cols-1 gap-8 max-w-md mx-auto">
+                    <!-- formation approfondie sur l'electricité -->
+                    <div class="card relative">
+                        <div class="formation-badge">Avancée</div>
+                        <img src="élécticité.jpeg" alt="Formation approfondie sur l'electricité" class="w-full h-48 object-cover" loading="lazy">
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2" style="color: var(--primary-color);">Électicité Générale</h3>
+                            <p class="text-gray-600 mb-4">Formation approfondie sur les systèmes électriques.</p>
+                            <div class="space-y-2 mb-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-check-circle mr-2" style="color: var(--secondary-color);"></i>
+                                    <span class="text-gray-700">Câblage et alimentation électrique</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check-circle mr-2" style="color: var(--secondary-color);"></i>
+                                    <span class="text-gray-700">montage et réglage des systèmes électriques</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-check-circle mr-2" style="color: var(--secondary-color);"></i>
+                                    <span class="text-gray-700">Maintenance préventive et corrective</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Autres formations -->
+            <div class="mt-12">
+                <h3 class="text-2xl font-bold mb-6" style="color: var(--text-dark);">Autres Modules de Formation</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="card p-6">
+                        <div class="w-12 h-12 rounded-full flex items-center justify-center mb-4" style="background: var(--accent-color); color: var(--primary-color);">
+                            <i class="fas fa-tools text-xl"></i>
+                        </div>
+                        <h4 class="font-bold mb-2 text-gray-800">Maintenance Plomberie</h4>
+                        <p class="text-gray-600">Formation intensive sur la maintenance préventive et corrective des systèmes de plomberie.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                        <div class="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center text-sky-800 mb-4">
+                            <i class="fas fa-video text-xl"></i>
+                        </div>
+                        <h4 class="font-bold mb-2 text-gray-800">Systèmes de Sécurité Avancés</h4>
+                        <p class="text-gray-600">Technologies modernes de surveillance et intégration avec systèmes domotiques.</p>
+                    </div>
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                        <div class="w-12 h-12 bg-sky-100 rounded-full flex items-center justify-center text-sky-800 mb-4">
+                            <i class="fas fa-certificate text-xl"></i>
+                        </div>
+                        <h4 class="font-bold mb-2 text-gray-800">Certifications Professionnelles</h4>
+                        <p class="text-gray-600">Préparation aux certifications sectorielles reconnues nationalement.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- À propos Section -->
+    <section id="apropos" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+                    <img src="logo.png" alt="Équipe KB TEAM Service en formation" class="rounded-lg shadow-md w-full" loading="lazy">
+                </div>
+                <div class="md:w-1/2">
+                    <h2 class="text-3xl font-bold mb-6 text-gray-800">Expertise Technique Depuis 2018</h2>
+                    <p class="text-gray-600 mb-4">KB TEAM Service s'est spécialisé dans les formations techniques pratiques.</p>
+                    <p class="text-gray-600 mb-4">Nos formateurs sont des professionnels en activité qui partagent leur savoir-faire concret et leurs astuces de terrain.</p>
+                    <div class="bg-white p-6 rounded-lg shadow-sm mb-6">
+                        <h4 class="font-bold mb-3 text-gray-800">Nos Atouts</h4>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-sky-800 mt-1 mr-2"></i>
+                                <span class="text-gray-700">Matériel professionnel fourni</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-sky-800 mt-1 mr-2"></i>
+                                <span class="text-gray-700">Ateliers pratiques en petits groupes</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-sky-800 mt-1 mr-2"></i>
+                                <span class="text-gray-700">Suivi post-formation</span>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-check-circle text-sky-800 mt-1 mr-2"></i>
+                                <span class="text-gray-700">Aide à l'insertion professionnelle</span>
+                            </div>
+                        </div>
+                    </div>
+                    <a href="#contact" class="bg-sky-800 text-white px-6 py-3 rounded-lg font-medium hover:bg-sky-700 transition inline-flex items-center">
+                        <i class="fas fa-phone-alt mr-2"></i> Demander un conseil
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Témoignages -->
+    <section class="py-16 bg-sky-800 text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Ils nous font confiance</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/100?random=8" alt="Jean D." class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Jean D.</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"La formation plomberie m'a permis de créer mon entreprise. Les formateurs sont très pédagogues et le matériel est de qualité professionnelle."</p>
+                </div>
+                <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/100?random=9" alt="Sophie M." class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">Sophie M.</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"J'ai suivi la formation caméras de surveillance et j'ai trouvé un emploi avant même la fin du stage. Approche très pratique et concrète."</p>
+                </div>
+                <div class="bg-white bg-opacity-10 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://picsum.photos/100?random=10" alt="Entreprise SécuriPro" class="w-12 h-12 rounded-full mr-4">
+                        <div>
+                            <h4 class="font-bold">SécuriPro</h4>
+                            <div class="flex text-yellow-400">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="italic">"Nous recrutons régulièrement des stagiaires formés par KB TEAM Service pour leur excellente maîtrise technique et leur professionnalisme."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Contact & Inscriptions</h2>
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="md:w-1/2">
+                    <div class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-bold mb-4" style="color: var(--primary-color);">Coordonnées</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-sky-800 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Adresse</h4>
+                                    <p> <i class="fas fa-map-marker-alt text-sky-800 mt-1 mr-3"></i>lomé-togo_Adétikopé</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-envelope text-sky-800 mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Email</h4>
+                                    <p class="text-gray-600">ignacebaring45@gmail.com</p>
+                                    <a href="mailto:ignacebaring45@gmail.com" class="text-sm text-sky-600 hover:underline">Envoyer un email</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fab fa-whatsapp mt-1 mr-3" style="color: var(--secondary-color);"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">WhatsApp</h4>
+                                    <p class="text-gray-600">+228 70 77 46 91</p>
+                                    <a href="https://wa.me/22870774691" class="text-sm hover:underline" style="color: var(--secondary-color);">Envoyer un message WhatsApp</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fas fa-phone mt-1 mr-3" style="color: var(--secondary-color);"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">Téléphone</h4>
+                                    <p class="text-gray-600">+228 98 76 73 13</p>
+                                    <a href="tel:+22898767313" class="text-sm hover:underline" style="color: var(--secondary-color);">Appeler maintenant</a>
+                                </div>
+                            </div>
+                            <div class="flex items-start">
+                                <i class="fab fa-tiktok mt-1 mr-3" style="color: var(--secondary-color);"></i>
+                                <div>
+                                    <h4 class="font-medium text-gray-800">TikTok</h4>
+                                    <a href="https://www.tiktok.com/@ignace221" class="hover:underline flex items-center" style="color: var(--secondary-color);">
+                                        @ignace221 
+                                        <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                                    </a>
+                                    <p class="text-sm text-gray-500 mt-1">Découvrez nos travaux en vidéo</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <h4 class="font-medium text-gray-800 mb-2">Horaires d'ouverture</h4>
+                            <p class="text-gray-600">Lundi-Vendredi: 8h30-18h30</p>
+                            <p class="text-gray-600">Samedi: 9h-13h (accueil uniquement)</p>
+                            <p class="text-gray-600">Dimanche: Fermé</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <form class="bg-gray-50 p-6 rounded-lg shadow-sm">
+                        <h3 class="text-xl font-bold mb-4" style="color: var(--primary-color);">Demande d'information</h3>
+                        <div class="mb-4">
+                            <label for="name" class="block text-gray-700 mb-2">Nom complet*</label>
+                            <input type="text" id="name" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        </div>
+                        <div class="mb-4">
+                            <label for="email" class="block text-gray-700 mb-2">Email*</label>
+                            <input type="email" id="email" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        </div>
+                        <div class="mb-4">
+                            <label for="phone" class="block text-gray-700 mb-2">Téléphone*</label>
+                            <input type="tel" id="phone" required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500">
+                        </div>
+                        <div class="mb-4">
+                            <label for="formation" class="block text-gray-700 mb-2">Formation intéressée</label>
+                            <select id="formation" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500">
+                                <option value="">-- Sélectionnez --</option>
+                                <option value="plomberie">Formation Complète en Plomberie</option>
+                                <option value="camera">Installation de Caméras de Surveillance</option>
+                                <option value="antenne">Installation d'Antenne Parabolique</option>
+                                <option value="fosse">Fosse Septique Non Vidangeable</option>
+                                <option value="electricite">Électicité Générale</option>
+                                <option value="autre">Autre demande</option>
+                            </select>
+                        </div>
+                        <div class="mb-4">
+                            <label for="message" class="block text-gray-700 mb-2">Message</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500"></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary w-full">
+                            <i class="fas fa-paper-plane mr-2"></i> Envoyer la demande
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-6 md:mb-0">
+                    <div class="footer-brand">
+                        <div class="footer-logo">
+                            <div class="w-8 h-8 bg-sky-600 rounded-full flex items-center justify-center text-white font-bold"><img src="logo.png" alt=""></div>
+                            <span class="text-xl font-bold">KB TEAM Service</span>
+                        </div>
+                        <p class="footer-tagline">VOTRE PARTENAIRE DE CONFIANCE</p>
+                        <p class="text-gray-400 max-w-md">Centre de formation agréé spécialisé en plomberie, systèmes de sécurité électronique et installation antenne parabolique, fosse septique non vidangeable.</p>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-lg font-bold mb-4">Navigation</h3>
+                        <ul class="space-y-2">
+                            <li><a href="#formations" class="text-gray-400 hover:text-white transition">Nos Formations</a></li>
+                            <li><a href="#apropos" class="text-gray-400 hover:text-white transition">Notre Expertise</a></li>
+                            <li><a href="#contact" class="text-gray-400 hover:text-white transition">Contact & Inscriptions</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-bold mb-4">Réseaux</h3>
+                        <div class="flex space-x-4">
+                            <a href="https://www.tiktok.com/@ignace221" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-tiktok"></i></a>
+                            <a href="https://wa.me/22870774691" class="text-gray-400 hover:text-white transition text-xl"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                        <div class="mt-4">
+                            <a href="catalogue.pdf" download="KB_TEAM_Service_Catalogue.pdf" class="text-gray-400 hover:text-white text-sm flex items-center">
+                                <i class="fas fa-file-pdf mr-2"></i> Télécharger notre catalogue
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-6 text-center text-gray-400">
+                <p>&copy;KB TEAM Service. Tous droits réservés. | <a href="#" class="hover:text-white hover:underline">Mentions légales</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menu mobile toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                
+                // Fermer le menu quand on clique sur un lien
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', function() {
+                        mobileMenu.classList.add('hidden');
+                    });
+                });
+                
+                // Fermer le menu si on clique ailleurs
+                document.addEventListener('click', function(e) {
+                    if (!mobileMenuBtn.contains(e.target) && !mobileMenu.contains(e.target)) {
+                        mobileMenu.classList.add('hidden');
+                    }
+                });
+            }
+        });
+
+        // Navigation smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Form submission vers l'API backend
+        const form = document.querySelector('form');
+        if (form) {
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Récupération des données du formulaire
+                const nom = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const telephone = document.getElementById('phone').value.trim();
+                const formationSelect = document.getElementById('formation');
+                const formation = formationSelect.options[formationSelect.selectedIndex].text;
+                const message = document.getElementById('message').value.trim();
+                
+                // Validation simple
+                if (!nom || !email || !telephone) {
+                    showNotification('Veuillez remplir tous les champs obligatoires (Nom, Email, Téléphone).', 'error');
+                    return;
+                }
+                
+                // Validation email
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showNotification('Veuillez entrer une adresse email valide.', 'error');
+                    return;
+                }
+                
+                const submitButton = form.querySelector('button[type="submit"]');
+                submitButton.disabled = true;
+                submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Préparation...';
+
+                // Envoi non bloquant vers le backend Flask (journalisation locale)
+                (async () => {
+                    try {
+                        // Quand le site est ouvert en file://, ignorer l'appel API
+                        const isFile = location.origin.startsWith('file:');
+                        if (!isFile) {
+                            const res = await fetch('/api/contact', {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ nom, email, telephone, formation, message })
+                            });
+                            const data = await res.json().catch(() => ({}));
+                            if (!res.ok) {
+                                console.warn('API contact erreur:', data);
+                                showNotification('Envoi au serveur échoué, ouverture WhatsApp…', 'error');
+                            } else if (data.warning) {
+                                console.warn('API contact avertissement:', data.warning);
+                                showNotification('Demande enregistrée (avec avertissement).', 'info');
+                            }
+                        }
+                    } catch (err) {
+                        console.warn('API contact exception:', err);
+                    }
+                })();
+
+                // Construction du message WhatsApp
+                let whatsappMessage = `🎓 *DEMANDE DE FORMATION - KB TEAM SERVICE*\n\n`;
+                whatsappMessage += `👤 *Nom:* ${nom}\n`;
+                whatsappMessage += `📧 *Email:* ${email}\n`;
+                whatsappMessage += `📱 *Téléphone:* ${telephone}\n`;
+                
+                if (formation && formation !== '-- Sélectionnez --') {
+                    whatsappMessage += `🔧 *Formation souhaitée:* ${formation}\n`;
+                }
+                
+                if (message) {
+                    whatsappMessage += `💬 *Message:*\n${message}\n`;
+                }
+                
+                whatsappMessage += `\nMerci de me contacter pour plus d'informations sur vos stages et formations.`;
+                
+                const encodedMessage = encodeURIComponent(whatsappMessage);
+                const whatsappNumber = '22870774691'; // Votre numéro WhatsApp
+                const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+                
+                // Ouvre WhatsApp dans un nouvel onglet
+                window.open(whatsappUrl, '_blank');
+                
+                showNotification('Redirection vers WhatsApp en cours...', 'success');
+                
+                // Reset du formulaire après un court délai
+                setTimeout(() => {
+                    form.reset();
+                    submitButton.disabled = false;
+                    // Remettre le texte original du bouton
+                    const originalButtonText = '<i class="fas fa-paper-plane mr-2"></i> Envoyer la demande';
+                    submitButton.innerHTML = originalButtonText;
+                }, 1500);
+            });
+        }
+
+        // Système de notifications
+        function showNotification(message, type = 'info') {
+            // Créer l'élément de notification s'il n'existe pas
+            let notificationContainer = document.getElementById('notification-container');
+            if (!notificationContainer) {
+                notificationContainer = document.createElement('div');
+                notificationContainer.id = 'notification-container';
+                notificationContainer.className = 'fixed top-4 right-4 z-50 space-y-2';
+                document.body.appendChild(notificationContainer);
+            }
+            
+            // Créer la notification
+            const notification = document.createElement('div');
+            const bgColor = type === 'error' ? 'bg-red-500' : type === 'success' ? 'bg-green-500' : 'bg-blue-500';
+            notification.className = `${bgColor} text-white px-6 py-3 rounded-lg shadow-lg transform transition-all duration-300 translate-x-full opacity-0`;
+            notification.innerHTML = `
+                <div class="flex items-center justify-between">
+                    <span>${message}</span>
+                    <button onclick="this.parentElement.parentElement.remove()" class="ml-4 text-white hover:text-gray-200">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            notificationContainer.appendChild(notification);
+            
+            // Animation d'entrée
+            setTimeout(() => {
+                notification.classList.remove('translate-x-full', 'opacity-0');
+            }, 100);
+            
+            // Suppression automatique après 5 secondes
+            setTimeout(() => {
+                notification.classList.add('translate-x-full', 'opacity-0');
+                setTimeout(() => {
+                    if (notification.parentElement) {
+                        notification.remove();
+                    }
+                }, 300);
+            }, 5000);
+        }
+        
+        // Gestion des erreurs d'images
+        document.addEventListener('DOMContentLoaded', function() {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                img.addEventListener('error', function() {
+                    // Remplacer par une image placeholder si l'image ne charge pas
+                    this.src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgdmlld0JveD0iMCAwIDIwMCAyMDAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iMjAwIiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik0xMDAgMTAwTDEwMCAxMDBaIiBzdHJva2U9IiM5Q0EzQUYiIHN0cm9rZS13aWR0aD0iMiIvPgo8L3N2Zz4K';
+                    this.alt = 'Image non disponible';
+                    console.warn('Image non trouvée:', this.getAttribute('data-original-src') || this.src);
+                });
+                
+                // Stocker l'URL originale pour le debug
+                if (!img.hasAttribute('data-original-src')) {
+                    img.setAttribute('data-original-src', img.src);
+                }
+            });
+        });
+
+        // Raccourcis clavier pour la navigation
+        (function setupKeyboardShortcuts() {
+            const isTyping = (el) => {
+                const tag = (el && el.tagName) ? el.tagName.toLowerCase() : '';
+                return tag === 'input' || tag === 'textarea' || tag === 'select' || (el && el.isContentEditable);
+            };
+
+            const sections = Array.from(document.querySelectorAll('section[id]'));
+            const ids = sections.map(s => '#' + s.id);
+            const scrollToId = (id) => {
+                const target = document.querySelector(id);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            };
+
+            document.addEventListener('keydown', (e) => {
+                if (isTyping(e.target)) return; // ne pas interférer avec la saisie
+
+                // Alt+1..4 vers sections principales
+                if (e.altKey) {
+                    if (e.key === '1') return scrollToId('#top');
+                    if (e.key === '2') return scrollToId('#formations');
+                    if (e.key === '3') return scrollToId('#apropos');
+                    if (e.key === '4') return scrollToId('#contact');
+                }
+
+                // j/k pour section suivante/précédente
+                if (e.key === 'j' || e.key === 'k') {
+                    e.preventDefault();
+                    // déterminer la section la plus proche du haut
+                    const fromTop = sections
+                        .map((s, i) => ({ i, top: Math.abs(s.getBoundingClientRect().top) }))
+                        .sort((a, b) => a.top - b.top)[0]?.i ?? 0;
+                    const next = e.key === 'j' ? Math.min(fromTop + 1, sections.length - 1) : Math.max(fromTop - 1, 0);
+                    sections[next].scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        })();
+
+        // Menu mobile toggle menu mobile supprimé (déjà géré plus haut)
+    </script>
+</body>
+</html>
